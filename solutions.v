@@ -335,6 +335,7 @@ Theorem ephe_large_ss :
         L'' <= L ->
         e' >= 0 ->
         e'' >= 0 ->
+        e'' <= 1 ->
 
         exists I I' M M' M'' S S' S'' W W' W''
                 F F' F'' G G' O O' Od Qd,
@@ -421,6 +422,7 @@ Theorem ephe_large_ovh :
         L'' <= L ->
         e' >= 0 ->
         e'' >= 0 ->
+        e'' <= 1 ->
 
         forall I I' M M' M'' S S' S'' W W' W''
                F F' F'' G G' O O' Od Qd,
