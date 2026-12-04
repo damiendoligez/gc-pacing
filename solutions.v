@@ -74,7 +74,7 @@ Proof.
   exists ((2 * M0 + S0) / L).
   repeat split.
   all: (unfold S0; unfold M0; now field).
-Qed. (* QED *)
+Qed.
 
 (* Correctness of the steady states. *)
 Theorem simple_large_ovh :
@@ -133,7 +133,7 @@ Proof.
   rewrite HQ2.
   rewrite Hcore.
   now field.
-Qed. (* QED *)
+Qed.
 
 
 (* (2) custom case *)
@@ -214,7 +214,7 @@ Proof.
   exists (((1 + e') * (2 * M0 + S0)) / L).
   repeat split.
   all: (now ring || (unfold S0; unfold M0; now field)).
-Qed. (* QED *)
+Qed.
 
 (* Correctness of the steady states. *)
 Theorem custom_large_ovh :
@@ -281,7 +281,7 @@ Proof.
   rewrite HO2.
   rewrite Hcore2.
   now field.
-Qed. (* QED *)
+Qed.
 
 
 (* (3) Ephemeron case *)
@@ -315,17 +315,17 @@ Definition ss_ephe_large :=
 
 (* Existence of a steady state. *)
 Theorem ephe_large_ss :
-  forall sigma gamma beta beta'',
+  forall sigma beta beta'',
     sigma > 0 ->
-    gamma > 0 ->
     beta > 0 ->
     beta'' >= 0 ->
 
-    forall s s' m m' w w',
+    forall s s' m m' gamma w w',
       s = 1 + (2 * sigma + 1) / beta ->
       s' = (2 * sigma + 1) / beta ->
       m = s / sigma ->
       m' = s' / sigma ->
+      gamma = beta'' * (2*sigma + 1) * m / beta / (m+1) ->
       w = 2 * s / gamma ->
       w' = 2 * s' / gamma ->
 
@@ -398,7 +398,7 @@ Proof.
   exists (((1 + e') * (2 * M0 + 2 * W0 + S0)) / L).
   repeat split.
   all: (now ring || (unfold S0; unfold W0; unfold M0; now field)).
-Qed. (* QED *)
+Qed.
 
 (* Correctness of the steady states. *)
 Theorem ephe_large_ovh :
