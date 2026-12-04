@@ -419,8 +419,8 @@ assert (m > 0) as Hmpos.
 assert (gamma > 0) as Hgpos.
 {
   rewrite Hgamma.
-  apply (Rdiv_pos_pos (beta''*(sigma+1)*m/beta) (m+1)).
-  { apply (Rdiv_pos_pos (beta''*(sigma+1)*m) beta); [nra | nra]. }
+  apply (Rdiv_pos_pos (beta''*(2*sigma+1)*m/beta) (m+1)).
+  { apply (Rdiv_pos_pos (beta''*(2*sigma+1)*m) beta); [nra | nra]. }
   nra.
 }
 assert (m' > 0) as Hmppos.
@@ -464,7 +464,7 @@ assert ((e' + 1) * 2 * sigma * L <= beta * L * (s + e' * s')) as HA.
 }
 
 (* (e'+1)*γ(L''+e''M) <= β''L(s+e's')  -- using L''<=L, e''<=1, M*m<=L,
-   and (e'+1)(σ+1) <= β(s+e's') *)
+   and (e'+1)(2σ+1) <= β(s+e's') *)
 assert ((e' + 1) * gamma * (L'' + e'' * M) <= beta'' * L * (s + e' * s')) as HBC.
 {
   (* (e'+1)*γ(L''+e''M) <= (e'+1)*γ(L+M)  [L''<=L, e''<=1, M>=0] *)
@@ -480,32 +480,32 @@ assert ((e' + 1) * gamma * (L'' + e'' * M) <= beta'' * L * (s + e' * s')) as HBC
   { apply (Rmult_le_compat_l M). 2: { nra. } nra. }
   assert (M * m <= L) as HmL.
   { rewrite HmM3 in HmLa. exact HmLa. }
-  (* (e'+1)*γ(L+M) <= (e'+1)*β''(σ+1)L/β  [γ=β''(σ+1)m/(β(m+1)), M*m<=L] *)
-  assert ((e' + 1) * gamma * (L + M) <= (e' + 1) * beta'' * (sigma + 1) * L / beta) as Ht2b.
+  (* (e'+1)*γ(L+M) <= (e'+1)*β''(2σ+1)L/β  [γ=β''(2σ+1)m/(β(m+1)), M*m<=L] *)
+  assert ((e' + 1) * gamma * (L + M) <= (e' + 1) * beta'' * (2*sigma + 1) * L / beta) as Ht2b.
   {
     assert (m * (L + M) <= L * (m + 1)) as Hcore.
     { nra. }
-    assert ((e' + 1) * gamma * (L + M) = (e' + 1) * beta'' * (sigma + 1) / beta / (m + 1) * (m * (L + M))) as HL2.
+    assert ((e' + 1) * gamma * (L + M) = (e' + 1) * beta'' * (2*sigma + 1) / beta / (m + 1) * (m * (L + M))) as HL2.
     { rewrite Hgamma. field. nra. }
-    assert ((e' + 1) * beta'' * (sigma + 1) / beta / (m + 1) * (L * (m + 1)) = (e' + 1) * beta'' * (sigma + 1) * L / beta) as HR2.
+    assert ((e' + 1) * beta'' * (2*sigma + 1) / beta / (m + 1) * (L * (m + 1)) = (e' + 1) * beta'' * (2*sigma + 1) * L / beta) as HR2.
     { field. nra. }
-    assert ((e' + 1) * beta'' * (sigma + 1) / beta / (m + 1) * (m * (L + M)) <= (e' + 1) * beta'' * (sigma + 1) / beta / (m + 1) * (L * (m + 1))) as Hmid.
-    { apply (Rmult_le_compat_l ((e' + 1) * beta'' * (sigma + 1) / beta / (m + 1))). 1: { nra. } exact Hcore. }
+    assert ((e' + 1) * beta'' * (2*sigma + 1) / beta / (m + 1) * (m * (L + M)) <= (e' + 1) * beta'' * (2*sigma + 1) / beta / (m + 1) * (L * (m + 1))) as Hmid.
+    { apply (Rmult_le_compat_l ((e' + 1) * beta'' * (2*sigma + 1) / beta / (m + 1))). 1: { nra. } exact Hcore. }
     rewrite HL2; rewrite <- HR2; exact Hmid.
   }
-  (* (e'+1)*β''(σ+1)L/β <= β''L(s+e's')  [(e'+1)(σ+1) <= β(s+e's')] *)
-  assert ((e' + 1) * beta'' * (sigma + 1) * L / beta <= beta'' * L * (s + e' * s')) as Ht3.
+  (* (e'+1)*β''(2σ+1)L/β <= β''L(s+e's')  [(e'+1)(2σ+1) <= β(s+e's')] *)
+  assert ((e' + 1) * beta'' * (2*sigma + 1) * L / beta <= beta'' * L * (s + e' * s')) as Ht3.
   {
-    assert ((e' + 1) * (sigma + 1) <= beta * (s + e' * s')) as Hineq.
+    assert ((e' + 1) * (2*sigma + 1) <= beta * (s + e' * s')) as Hineq.
     { rewrite Hs2; rewrite Hsp2; field_simplify; nra. }
     (* Hx: Hineq scaled by (β''L) >= 0, i.e. A <= β*B *)
-    assert ((e' + 1) * (sigma + 1) * (beta'' * L) <= beta * (s + e' * s') * (beta'' * L)) as Hx.
+    assert ((e' + 1) * (2*sigma + 1) * (beta'' * L) <= beta * (s + e' * s') * (beta'' * L)) as Hx.
     { apply (Rmult_le_compat_r (beta'' * L)). 1: { nra. } exact Hineq. }
     (* goal A/β <= B: turn /β into */β so Rmult_le_compat_r unifies *)
-    assert ((e' + 1) * beta'' * (sigma + 1) * L / beta = (e' + 1) * beta'' * (sigma + 1) * L * / beta) as Hrd.
+    assert ((e' + 1) * beta'' * (2*sigma + 1) * L / beta = (e' + 1) * beta'' * (2*sigma + 1) * L * / beta) as Hrd.
     { field. nra. }
     rewrite Hrd.
-    assert ((e' + 1) * beta'' * (sigma + 1) * L * / beta <= beta * (beta'' * L * (s + e' * s')) * / beta) as Hpre.
+    assert ((e' + 1) * beta'' * (2*sigma + 1) * L * / beta <= beta * (beta'' * L * (s + e' * s')) * / beta) as Hpre.
     { apply (Rmult_le_compat_r (/ beta)). 1: { nra. } nra. }
     assert (beta * (beta'' * L * (s + e' * s')) * / beta = beta'' * L * (s + e' * s')) as Hbeta1.
     { field. nra. }
