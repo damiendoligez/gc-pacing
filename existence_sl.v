@@ -98,7 +98,7 @@ Theorem simple_large_solution_2 :
     sigma <> 0 ->
     beta <> 0 ->
     forall (s m : R),
-      (   s = 1 + 2 * (sigma + 1) / beta
+      (   s = 1 + (2 * sigma + 1) / beta
        /\ m = s / sigma )
       <->
       forall (L : R),
