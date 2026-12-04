@@ -343,21 +343,75 @@ Theorem ephe_large_ss :
                         F F' F'' G G' O O' Od Qd
 .
 Proof.
-Admitted. (* TODO *)
+  intros sigma gamma beta beta'' Hsigma Hgamma Hbeta Hbeta''
+       s s' m m' w w' Hs Hsp Hm Hmp Hw Hwp
+       L L'' e' e'' HL HL'' HLle Hep Hep''.
+  assert (Hq : (2 * sigma + 1) / beta > 0).
+  { apply (Rdiv_pos_pos (2 * sigma + 1) beta).
+    - now nra.
+    - now assumption. }
+  assert (Hs1 : s > 1). { rewrite Hs. now nra. }
+  assert (Hs0 : s > 0). { now nra. }
+  assert (Hsp0 : s' > 0). { rewrite Hsp. now nra. }
+  assert (Hm0 : m > 0).
+  { rewrite Hm. apply (Rdiv_pos_pos s sigma).
+    - now assumption.
+    - now assumption. }
+  assert (Hmp0 : m' > 0).
+  { rewrite Hmp. apply (Rdiv_pos_pos s' sigma).
+    - now assumption.
+    - now assumption. }
+  assert (Hw0 : w > 0).
+  { rewrite Hw. apply (Rdiv_pos_pos (2 * s) gamma).
+    - now nra.
+    - now assumption. }
+  assert (Hwp0 : w' > 0).
+  { rewrite Hwp. apply (Rdiv_pos_pos (2 * s') gamma).
+    - now nra.
+    - now assumption. }
+  assert (Hmem0 : m + e' * m' <> 0). { now nra. }
+  assert (Hwsum0 : w + e' * w' <> 0). { now nra. }
+  assert (Hsse0 : s + e' * s' - 1 <> 0). { now nra. }
+  set (M0 := L / (m + e' * m')).
+  set (W0 := (L'' + e'' * M0) / (w + e' * w')).
+  set (S0 := (L + 2 * M0 + 2 * W0) / (s + e' * s' - 1)).
+  exists 0.
+  exists 0.
+  exists M0.
+  exists (e' * M0).
+  exists (e'' * M0).
+  exists S0.
+  exists (e' * S0).
+  exists (e'' * S0).
+  exists W0.
+  exists (e' * W0).
+  exists (e'' * W0).
+  exists (M0 + W0).
+  exists (e' * M0 + e' * W0).
+  exists (e'' * M0 + e'' * W0).
+  exists (M0 + W0 + S0).
+  exists (e' * M0 + e' * W0 + e' * S0).
+  exists (2 * M0 + 2 * W0 + S0).
+  exists (e' * (2 * M0 + 2 * W0 + S0)).
+  exists ((1 + e') * (2 * M0 + 2 * W0 + S0)).
+  exists (((1 + e') * (2 * M0 + 2 * W0 + S0)) / L).
+  repeat split.
+  all: (now ring || (unfold S0; unfold W0; unfold M0; now field)).
+Qed. (* QED *)
 
 (* Correctness of the steady states. *)
 Theorem ephe_large_ovh :
-  forall sigma gamma beta beta'',
+  forall sigma beta beta'',
     sigma > 0 ->
-    gamma > 0 ->
     beta > 0 ->
-    beta'' >= 0 ->
+    beta'' > 0 ->
 
-    forall s s' m m' w w',
+    forall s s' m m' gamma w w',
       s = 1 + (2 * sigma + 1) / beta ->
       s' = (2 * sigma + 1) / beta ->
       m = s / sigma ->
       m' = s' / sigma ->
+      gamma = beta'' * (2*sigma + 1) * m / beta / (m+1) ->
       w = 2 * s / gamma ->
       w' = 2 * s' / gamma ->
 

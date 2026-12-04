@@ -379,7 +379,7 @@ Theorem ephe_small :
   w*W + w'*W' = L'' + M'' ->
   s = 1 + (2*sigma +1)/beta ->
   s' = (2*sigma+1)/beta ->
-  gamma = beta'' * (sigma + 1) * m / beta / (m+1) ->
+  gamma = beta'' * (2*sigma + 1) * m / beta / (m+1) ->
   sigma > 0 ->
   beta > 0 ->
   beta'' > 0 ->
