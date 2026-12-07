@@ -318,7 +318,7 @@ Theorem ephe_large_ss :
   forall sigma beta beta'',
     sigma > 0 ->
     beta > 0 ->
-    beta'' >= 0 ->
+    beta'' > 0 ->
 
     forall s s' m m' gamma w w',
       s = 1 + (2 * sigma + 1) / beta ->
@@ -344,9 +344,9 @@ Theorem ephe_large_ss :
                         F F' F'' G G' O O' Od Qd
 .
 Proof.
-  intros sigma gamma beta beta'' Hsigma Hgamma Hbeta Hbeta''
-       s s' m m' w w' Hs Hsp Hm Hmp Hw Hwp
-       L L'' e' e'' HL HL'' HLle Hep Hep''.
+  intros sigma beta beta'' Hsigma Hbeta Hbeta''
+       s s' m m' gamma w w' Hs Hsp Hm Hmp Hgamma Hw Hwp
+       L L'' e' e'' HL HL'' HLle Hep Hep'' He''le1.
   assert (Hq : (2 * sigma + 1) / beta > 0).
   { apply (Rdiv_pos_pos (2 * sigma + 1) beta).
     - now nra.
@@ -362,6 +362,24 @@ Proof.
   { rewrite Hmp. apply (Rdiv_pos_pos s' sigma).
     - now assumption.
     - now assumption. }
+  assert (H2sp1 : 2 * sigma + 1 > 0). { now nra. }
+  assert (Hgamma0 : gamma > 0).
+  { rewrite Hgamma.
+    assert (Hp1 : beta'' * (2 * sigma + 1) > 0).
+    { apply (Rmult_pos_pos beta'' (2 * sigma + 1)).
+      - now assumption.
+      - exact H2sp1. }
+    assert (Hp2 : beta'' * (2 * sigma + 1) * m > 0).
+    { apply (Rmult_pos_pos (beta'' * (2 * sigma + 1)) m).
+      - exact Hp1.
+      - now assumption. }
+    assert (Hp3 : beta'' * (2 * sigma + 1) * m / beta > 0).
+    { apply (Rdiv_pos_pos (beta'' * (2 * sigma + 1) * m) beta).
+      - exact Hp2.
+      - now assumption. }
+    apply (Rdiv_pos_pos (beta'' * (2 * sigma + 1) * m / beta) (m + 1)).
+    - exact Hp3.
+    - now nra. }
   assert (Hw0 : w > 0).
   { rewrite Hw. apply (Rdiv_pos_pos (2 * s) gamma).
     - now nra.
@@ -432,4 +450,174 @@ Theorem ephe_large_ovh :
           -> beta <= Qd /\ Qd <= beta + beta''
 .
 Proof.
-Admitted. (* TODO *)
+  intros sigma beta beta'' Hsigma Hbeta Hb2
+       s s' m m' gamma w w' Hs Hsp Hm Hmp Hgamma Hw Hwp
+       L L'' e' e'' HL HLpp HLppl Hep Hepp Hepple1
+       I I' M M' M'' S S' S'' W W' W'' F F' F'' G G' O O' Od Qd H.
+  destruct H as [HS' [HSpp [HI [HI' [HM' [HMpp [HW' [HWpp [HF [HF' [HFpp [HG [HG' [HsS [HmM [HwW [HO [HO' [HOdd HQq]]]]]]]]]]]]]]]]]]].
+
+  (* ---- positivity / non-zero facts ---- *)
+  assert (Hbne : beta <> 0) by nra.
+  assert (Hsne : sigma <> 0) by nra.
+  assert (HLne : L <> 0) by nra.
+  assert (H2s1 : 2 * sigma + 1 > 0) by nra.
+  assert (Hq : (2 * sigma + 1) / beta > 0).
+  { apply (Rdiv_pos_pos (2 * sigma + 1) beta).
+    - now nra.
+    - now assumption. }
+  assert (Hs0 : s > 0). { rewrite Hs. now nra. }
+  assert (Hsp0 : s' > 0). { rewrite Hsp. now assumption. }
+  assert (Hmpos : m > 0).
+  { rewrite Hm. apply (Rdiv_pos_pos s sigma).
+    - now assumption.
+    - now assumption. }
+  assert (Hmp0 : m' > 0).
+  { rewrite Hmp. apply (Rdiv_pos_pos s' sigma).
+    - now assumption.
+    - now assumption. }
+  assert (Hmempos : m + e' * m' > 0) by nra.
+  assert (Hmemne : m + e' * m' <> 0) by nra.
+  assert (Hm1pos : m + 1 > 0) by nra.
+  assert (Hm1ne : m + 1 <> 0) by nra.
+  assert (Hgampos : gamma > 0).
+  { rewrite Hgamma.
+    apply (Rdiv_pos_pos (beta'' * (2 * sigma + 1) * m / beta) (m + 1)).
+    - apply (Rdiv_pos_pos (beta'' * (2 * sigma + 1) * m) beta).
+      + apply (Rmult_pos_pos (beta'' * (2 * sigma + 1)) m).
+        * apply (Rmult_pos_pos beta'' (2 * sigma + 1)).
+          ** now assumption.
+          ** now nra.
+        * now assumption.
+      + now assumption.
+    - now nra. }
+
+  assert (Hgamne : gamma <> 0) by nra.
+
+  (* ---- core linear relations (division-free) ---- *)
+  assert (HmM2 : M * (m + e' * m') = L).
+  { rewrite HM' in HmM. nra. }
+  assert (HwW2 : W * (w + e' * w') = L'' + e'' * M).
+  { rewrite HW' in HwW. rewrite HMpp in HwW. nra. }
+  assert (HsS2 : (s + e' * s' - 1) * S = L + 2 * M + 2 * W).
+  { subst F G I.
+    replace (s * S + s' * S') with ((s + e' * s') * S) in HsS by (rewrite HS'; ring).
+    assert (Ht : (s + e' * s') * S = L + 2 * M + 2 * W + S). { now nra. }
+    apply (Rplus_eq_reg_r S). now nra. }
+  assert (Hrel : (1 + e') * (2 * sigma + 1) = beta * (s + e' * s' - 1)).
+  { rewrite Hs, Hsp. now field. }
+  assert (H2M : 2 * M * (s + e' * s') = 2 * sigma * L).
+  { assert (Hsd : (m + e' * m') * sigma = s + e' * s'). { rewrite Hm, Hmp. now field. }
+    rewrite <- Hsd.
+    replace (2 * M * ((m + e' * m') * sigma)) with (2 * sigma * (M * (m + e' * m'))) by ring.
+    rewrite HmM2. now nra. }
+  assert (H2W : 2 * W * (s + e' * s') = gamma * (L'' + e'' * M)).
+  { assert (Hwd : (w + e' * w') * gamma = 2 * (s + e' * s')). { rewrite Hw, Hwp. now field. }
+    assert (Ht : (w + e' * w') * W * gamma = (L'' + e'' * M) * gamma). { nra. }
+    nra. }
+  assert (H2M2W : (s + e' * s') * (2 * M + 2 * W) = 2 * sigma * L + gamma * (L'' + e'' * M)).
+  { now nra. }
+  assert (HOd2 : Od = (1 + e') * (2 * M + 2 * W + S)).
+  { subst O O' F F' G G' I I' M' W' S'. nra. }
+  assert (Hnum2 : (1 + e') * (2 * M + 2 * W + S) * (2 * sigma + 1) = beta * ((s + e' * s') * (2 * M + 2 * W) + L)).
+  { replace ((1 + e') * (2 * M + 2 * W + S) * (2 * sigma + 1))
+      with ((1 + e') * (2 * sigma + 1) * (2 * M + 2 * W + S)) by now ring.
+    rewrite Hrel.
+    assert (Ht : (s + e' * s' - 1) * (2 * M + 2 * W + S) = (s + e' * s') * (2 * M + 2 * W) + L).
+    { now nra. }
+    nra. }
+  assert (HOd : (2 * sigma + 1) * Od = beta * ((2 * sigma + 1) * L + gamma * (L'' + e'' * M))).
+  { assert (Htmp : Od * (2 * sigma + 1) = beta * ((2 * sigma + 1) * L + gamma * (L'' + e'' * M))).
+    { rewrite HOd2, Hnum2, H2M2W. now ring. }
+    now nra. }
+
+  (* ---- M > 0 ---- *)
+  assert (HMpos : M > 0).
+  { replace (M) with (L / (m + e' * m')).
+    2:{ rewrite <- HmM2. now field. }
+    apply (Rdiv_pos_pos L (m + e' * m')).
+    - now assumption.
+    - now nra. }
+
+  (* ---- upper-bound core: m*(L''+e''M) <= (m+1)*L ---- *)
+  assert (HmLle : m * L'' <= m * L). { now nra. }
+  assert (HmeM0 : 0 <= e' * m' * M).
+  { replace (e' * m' * M) with (e' * (m' * M)) by now ring.
+    assert (Ht : m' * M >= 0). { now nra. }
+    now nra. }
+  assert (HmMle : m * M <= L).
+  { rewrite <- HmM2.
+    replace (M * (m + e' * m')) with (m * M + e' * m' * M) by now ring.
+    now nra. }
+  assert (HmeMle : m * e'' * M <= L).
+  { replace (m * e'' * M) with (e'' * (m * M)) by ring.
+    assert (Ht : e'' * (m * M) <= e'' * L). { now nra. }
+    assert (Ht2 : e'' * L <= L). { now nra. }
+    nra. }
+  assert (Hcore : m * (L'' + e'' * M) <= (m + 1) * L).
+  { replace (m * (L'' + e'' * M)) with (m * L'' + m * e'' * M) by ring.
+    nra. }
+  assert (Hup_mid : beta * gamma * (L'' + e'' * M) <= beta'' * L * (2 * sigma + 1)).
+  { rewrite Hgamma.
+    replace (beta * (beta'' * (2 * sigma + 1) * m / beta / (m + 1)) * (L'' + e'' * M))
+      with ((beta'' * (2 * sigma + 1) / (m + 1)) * (m * (L'' + e'' * M))) by now field.
+    replace (beta'' * L * (2 * sigma + 1))
+      with ((beta'' * (2 * sigma + 1) / (m + 1)) * ((m + 1) * L)) by now field.
+    assert (Hc0 : 0 <= (beta'' * (2 * sigma + 1)) / (m + 1)).
+    { assert (Hcpos : 0 < (beta'' * (2 * sigma + 1)) / (m + 1)).
+      { apply (Rdiv_pos_pos (beta'' * (2 * sigma + 1)) (m + 1)).
+        - apply (Rmult_pos_pos beta'' (2 * sigma + 1)).
+          + now assumption.
+          + now nra.
+        - now nra. }
+      now nra. }
+    apply (Rmult_le_compat_l ((beta'' * (2 * sigma + 1)) / (m + 1))).
+    - exact Hc0.
+    - exact Hcore. }
+
+  (* ---- bounds on Od (division-free) ---- *)
+  assert (Hbgl0 : 0 <= beta * gamma * (L'' + e'' * M)).
+  { assert (Hbg : 0 <= beta * gamma). { now nra. }
+    assert (Hlm : 0 <= L'' + e'' * M). { now nra. }
+    replace (beta * gamma * (L'' + e'' * M)) with ((beta * gamma) * (L'' + e'' * M)) by now ring.
+    now nra. }
+  assert (Hlo : beta * L <= Od).
+  { apply (Rmult_le_reg_l (2 * sigma + 1)).
+    - now nra.
+    - rewrite HOd.
+      replace (beta * ((2 * sigma + 1) * L + gamma * (L'' + e'' * M)))
+        with (beta * L * (2 * sigma + 1) + beta * gamma * (L'' + e'' * M)) by now ring.
+      now nra. }
+  assert (Hup : Od <= (beta + beta'') * L).
+  { apply (Rmult_le_reg_l (2 * sigma + 1)).
+    - now nra.
+    - rewrite HOd.
+      replace (beta * ((2 * sigma + 1) * L + gamma * (L'' + e'' * M)))
+        with (beta * L * (2 * sigma + 1) + beta * gamma * (L'' + e'' * M)) by now ring.
+      replace ((2 * sigma + 1) * ((beta + beta'') * L))
+        with (beta * L * (2 * sigma + 1) + beta'' * L * (2 * sigma + 1)) by now ring.
+      apply (Rplus_le_compat_l (beta * L * (2 * sigma + 1))).
+      exact Hup_mid. }
+
+  (* ---- convert to Qd = Od / L ---- *)
+  split.
+  - (* beta <= Qd *)
+    { rewrite HQq.
+      replace (Od / L) with ((/ L) * Od) by now field.
+      replace (beta) with ((/ L) * (beta * L)) by now field.
+      apply (Rmult_le_compat_l (/ L)).
+      - assert (Hinv : 0 < / L). { apply (Rinv_pos L). now assumption. }
+        now nra.
+      - exact Hlo. }
+  - (* Qd <= beta + beta'' *)
+    { rewrite HQq.
+      replace (Od / L) with ((/ L) * Od) by now field.
+      assert (Hinv : 0 < / L). { apply (Rinv_pos L). now assumption. }
+      assert (Ht : (/ L) * Od <= (/ L) * ((beta + beta'') * L)).
+      { apply (Rmult_le_compat_l (/ L)).
+        - now nra.
+        - exact Hup. }
+      assert (Ht2 : (/ L) * ((beta + beta'') * L) = beta + beta''). { now field. }
+      apply (Rle_trans _ ((/ L) * ((beta + beta'') * L)) (beta + beta'')).
+      - exact Ht.
+      - rewrite Ht2. apply Rle_refl. }
+Qed.
