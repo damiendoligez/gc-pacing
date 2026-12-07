@@ -28,15 +28,15 @@ Definition ss_simple_large :=
 
 (* Existence of a steady state. *)
 Theorem simple_large_ss :
-  forall sigma beta : R,
+  forall sigma beta,
     sigma > 0 ->
     beta > 0 ->
 
-    forall s m : R,
+    forall s m,
       s = 1 + (2 * sigma + 1) / beta ->
       m = s / sigma ->
 
-      forall L : R,
+      forall L,
         L > 0 ->
 
         exists S I M F G O Q,
@@ -169,7 +169,7 @@ Theorem custom_large_ss :
       m = s / sigma ->
       m' = s' / sigma ->
 
-      forall L e' : R,
+      forall L e',
         L > 0 ->
         e' >= 0 ->
 
